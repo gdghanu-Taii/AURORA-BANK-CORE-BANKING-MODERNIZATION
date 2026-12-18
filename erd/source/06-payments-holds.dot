@@ -1,0 +1,23 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad=0.16, nodesep=0.27, ranksep=0.50, splines=polyline, fontname="DejaVu Sans"];
+node [shape=plain, fontname="DejaVu Sans", fontsize=10];
+edge [color="#58738B", arrowsize=0.65, fontsize=8, fontname="DejaVu Sans", dir=both];
+"transfer_txn" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#DCEAF6"><B>transfer_txn</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK/FK event_id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK network_id ?</FONT></TD></TR></TABLE>>];
+"payment_network" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#DCEAF6"><B>payment_network</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR></TABLE>>];
+"payment_message" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#DCEAF6"><B>payment_message</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK event_id ?</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK network_id</FONT></TD></TR></TABLE>>];
+"processing_attempt" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#DCEAF6"><B>processing_attempt</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK event_id</FONT></TD></TR></TABLE>>];
+"business_event" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#DCEAF6"><B>business_event</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR></TABLE>>];
+"event_status" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#DCEAF6"><B>event_status</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK event_id</FONT></TD></TR></TABLE>>];
+"fund_hold" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#DCEAF6"><B>fund_hold</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK event_id</FONT></TD></TR></TABLE>>];
+"fund_hold_event" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#DCEAF6"><B>fund_hold_event</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK hold_id</FONT></TD></TR></TABLE>>];
+"limit_reservation" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#DCEAF6"><B>limit_reservation</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK event_id</FONT></TD></TR></TABLE>>];
+"business_event" -> "transfer_txn" [arrowtail=teetee, arrowhead=odottee];
+"payment_network" -> "transfer_txn" [arrowtail=odottee, arrowhead=odotcrow];
+"transfer_txn" -> "payment_message" [arrowtail=odottee, arrowhead=odotcrow];
+"payment_network" -> "payment_message" [arrowtail=teetee, arrowhead=odotcrow];
+"business_event" -> "processing_attempt" [arrowtail=teetee, arrowhead=odotcrow];
+"business_event" -> "event_status" [arrowtail=teetee, arrowhead=odotcrow];
+"transfer_txn" -> "fund_hold" [arrowtail=teetee, arrowhead=odottee];
+"fund_hold" -> "fund_hold_event" [arrowtail=teetee, arrowhead=odotcrow];
+"transfer_txn" -> "limit_reservation" [arrowtail=teetee, arrowhead=odottee];
+}

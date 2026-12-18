@@ -1,0 +1,24 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad=0.16, nodesep=0.27, ranksep=0.50, splines=polyline, fontname="DejaVu Sans"];
+node [shape=plain, fontname="DejaVu Sans", fontsize=10];
+edge [color="#58738B", arrowsize=0.65, fontsize=8, fontname="DejaVu Sans", dir=both];
+"product_version" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#D5E8F7"><B>product_version</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR></TABLE>>];
+"account" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#D5E8F7"><B>account</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK opening_version_id</FONT></TD></TR></TABLE>>];
+"term_contract" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#E8E8F3"><B>term_contract</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK deposit_account_id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK funding_account_id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK product_version_id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK renewed_from_id ?</FONT></TD></TR></TABLE>>];
+"maturity_instruction" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#E8E8F3"><B>maturity_instruction</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK contract_id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK payout_account_id</FONT></TD></TR></TABLE>>];
+"interest_accrual" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#E8E8F3"><B>interest_accrual</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK contract_id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK event_id</FONT></TD></TR></TABLE>>];
+"deposit_operation" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#E8E8F3"><B>deposit_operation</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK/FK event_id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK contract_id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK instruction_id ?</FONT></TD></TR></TABLE>>];
+"business_event" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#DCEAF6"><B>business_event</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR></TABLE>>];
+"product_version" -> "account" [arrowtail=teetee, arrowhead=odotcrow];
+"account" -> "term_contract" [arrowtail=teetee, arrowhead=odottee];
+"account" -> "term_contract" [arrowtail=teetee, arrowhead=odotcrow];
+"product_version" -> "term_contract" [arrowtail=teetee, arrowhead=odotcrow];
+"term_contract" -> "term_contract" [arrowtail=odottee, arrowhead=odottee];
+"term_contract" -> "maturity_instruction" [arrowtail=teetee, arrowhead=odotcrow];
+"account" -> "maturity_instruction" [arrowtail=teetee, arrowhead=odotcrow];
+"term_contract" -> "interest_accrual" [arrowtail=teetee, arrowhead=odotcrow];
+"business_event" -> "interest_accrual" [arrowtail=teetee, arrowhead=odottee];
+"business_event" -> "deposit_operation" [arrowtail=teetee, arrowhead=odottee];
+"term_contract" -> "deposit_operation" [arrowtail=teetee, arrowhead=odotcrow];
+"maturity_instruction" -> "deposit_operation" [arrowtail=odottee, arrowhead=odotcrow];
+}

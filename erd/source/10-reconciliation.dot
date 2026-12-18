@@ -1,0 +1,27 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad=0.16, nodesep=0.27, ranksep=0.50, splines=polyline, fontname="DejaVu Sans"];
+node [shape=plain, fontname="DejaVu Sans", fontsize=10];
+edge [color="#58738B", arrowsize=0.65, fontsize=8, fontname="DejaVu Sans", dir=both];
+"payment_network" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#DCEAF6"><B>payment_network</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR></TABLE>>];
+"file_asset" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#E7E7E7"><B>file_asset</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR></TABLE>>];
+"report_file" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#F1E5D1"><B>report_file</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK network_id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK file_id</FONT></TD></TR></TABLE>>];
+"report_row" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#F1E5D1"><B>report_row</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK report_file_id</FONT></TD></TR></TABLE>>];
+"recon_run" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#F1E5D1"><B>recon_run</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK network_id</FONT></TD></TR></TABLE>>];
+"recon_run_file" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#F1E5D1"><B>recon_run_file</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK run_id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK report_file_id</FONT></TD></TR></TABLE>>];
+"recon_result" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#F1E5D1"><B>recon_result</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK run_id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK event_id ?</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK report_row_id ?</FONT></TD></TR></TABLE>>];
+"recon_candidate" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#F1E5D1"><B>recon_candidate</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK result_id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK event_id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK report_row_id</FONT></TD></TR></TABLE>>];
+"transfer_txn" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#DCEAF6"><B>transfer_txn</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK/FK event_id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK network_id ?</FONT></TD></TR></TABLE>>];
+"payment_network" -> "report_file" [arrowtail=teetee, arrowhead=odotcrow];
+"file_asset" -> "report_file" [arrowtail=teetee, arrowhead=odotcrow];
+"report_file" -> "report_row" [arrowtail=teetee, arrowhead=odotcrow];
+"payment_network" -> "recon_run" [arrowtail=teetee, arrowhead=odotcrow];
+"recon_run" -> "recon_run_file" [arrowtail=teetee, arrowhead=odotcrow];
+"report_file" -> "recon_run_file" [arrowtail=teetee, arrowhead=odotcrow];
+"recon_run" -> "recon_result" [arrowtail=teetee, arrowhead=odotcrow];
+"transfer_txn" -> "recon_result" [arrowtail=odottee, arrowhead=odotcrow];
+"report_row" -> "recon_result" [arrowtail=odottee, arrowhead=odotcrow];
+"recon_result" -> "recon_candidate" [arrowtail=teetee, arrowhead=odotcrow];
+"transfer_txn" -> "recon_candidate" [arrowtail=teetee, arrowhead=odotcrow];
+"report_row" -> "recon_candidate" [arrowtail=teetee, arrowhead=odotcrow];
+"payment_network" -> "transfer_txn" [arrowtail=odottee, arrowhead=odotcrow];
+}

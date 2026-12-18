@@ -1,0 +1,21 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad=0.16, nodesep=0.27, ranksep=0.50, splines=polyline, fontname="DejaVu Sans"];
+node [shape=plain, fontname="DejaVu Sans", fontsize=10];
+edge [color="#58738B", arrowsize=0.65, fontsize=8, fontname="DejaVu Sans", dir=both];
+"product" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#D5E8F7"><B>product</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR></TABLE>>];
+"product_version" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#D5E8F7"><B>product_version</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK product_id</FONT></TD></TR></TABLE>>];
+"fee_rule" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#D5E8F7"><B>fee_rule</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK product_id</FONT></TD></TR></TABLE>>];
+"limit_rule" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#D5E8F7"><B>limit_rule</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK product_id</FONT></TD></TR></TABLE>>];
+"account" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#D5E8F7"><B>account</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK product_id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK opening_version_id</FONT></TD></TR></TABLE>>];
+"account_override" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#D5E8F7"><B>account_override</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK account_id</FONT></TD></TR></TABLE>>];
+"account_status_event" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#D5E8F7"><B>account_status_event</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK account_id</FONT></TD></TR></TABLE>>];
+"account_restriction" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#D5E8F7"><B>account_restriction</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK account_id</FONT></TD></TR></TABLE>>];
+"product" -> "product_version" [arrowtail=teetee, arrowhead=odotcrow];
+"product" -> "fee_rule" [arrowtail=teetee, arrowhead=odotcrow];
+"product" -> "limit_rule" [arrowtail=teetee, arrowhead=odotcrow];
+"product" -> "account" [arrowtail=teetee, arrowhead=odotcrow];
+"product_version" -> "account" [arrowtail=teetee, arrowhead=odotcrow];
+"account" -> "account_override" [arrowtail=teetee, arrowhead=odotcrow];
+"account" -> "account_status_event" [arrowtail=teetee, arrowhead=odotcrow];
+"account" -> "account_restriction" [arrowtail=teetee, arrowhead=odotcrow];
+}

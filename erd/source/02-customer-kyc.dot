@@ -1,0 +1,22 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad=0.16, nodesep=0.27, ranksep=0.50, splines=polyline, fontname="DejaVu Sans"];
+node [shape=plain, fontname="DejaVu Sans", fontsize=10];
+edge [color="#58738B", arrowsize=0.65, fontsize=8, fontname="DejaVu Sans", dir=both];
+"customer" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#E2EBF7"><B>customer</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR></TABLE>>];
+"individual" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#E2EBF7"><B>individual</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK/FK customer_id</FONT></TD></TR></TABLE>>];
+"corporate" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#E2EBF7"><B>corporate</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK/FK customer_id</FONT></TD></TR></TABLE>>];
+"customer_contact" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#E2EBF7"><B>customer_contact</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK customer_id</FONT></TD></TR></TABLE>>];
+"identity_document" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#E2EBF7"><B>identity_document</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK customer_id</FONT></TD></TR></TABLE>>];
+"corporate_relation" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#E2EBF7"><B>corporate_relation</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK corporate_id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK person_id</FONT></TD></TR></TABLE>>];
+"kyc_check" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#E2EBF7"><B>kyc_check</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK customer_id</FONT></TD></TR></TABLE>>];
+"kyc_evidence" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#E2EBF7"><B>kyc_evidence</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK kyc_id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK document_id</FONT></TD></TR></TABLE>>];
+"customer" -> "individual" [arrowtail=teetee, arrowhead=odottee];
+"customer" -> "corporate" [arrowtail=teetee, arrowhead=odottee];
+"customer" -> "customer_contact" [arrowtail=teetee, arrowhead=odotcrow];
+"customer" -> "identity_document" [arrowtail=teetee, arrowhead=odotcrow];
+"corporate" -> "corporate_relation" [arrowtail=teetee, arrowhead=odotcrow];
+"individual" -> "corporate_relation" [arrowtail=teetee, arrowhead=odotcrow];
+"customer" -> "kyc_check" [arrowtail=teetee, arrowhead=odotcrow];
+"kyc_check" -> "kyc_evidence" [arrowtail=teetee, arrowhead=odotcrow];
+"identity_document" -> "kyc_evidence" [arrowtail=teetee, arrowhead=odotcrow];
+}

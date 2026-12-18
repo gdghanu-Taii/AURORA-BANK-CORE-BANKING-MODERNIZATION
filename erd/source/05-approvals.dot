@@ -1,0 +1,26 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad=0.16, nodesep=0.27, ranksep=0.50, splines=polyline, fontname="DejaVu Sans"];
+node [shape=plain, fontname="DejaVu Sans", fontsize=10];
+edge [color="#58738B", arrowsize=0.65, fontsize=8, fontname="DejaVu Sans", dir=both];
+"account" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#D5E8F7"><B>account</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR></TABLE>>];
+"beneficiary" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#DCEAF6"><B>beneficiary</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK internal_account_id ?</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK external_bank_id ?</FONT></TD></TR></TABLE>>];
+"external_bank" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#DCEAF6"><B>external_bank</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR></TABLE>>];
+"transfer_request" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#DCEAF6"><B>transfer_request</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK source_account_id</FONT></TD></TR></TABLE>>];
+"transfer_version" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#DCEAF6"><B>transfer_version</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK request_id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK beneficiary_id ?</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK destination_id ?</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK external_bank_id ?</FONT></TD></TR></TABLE>>];
+"approval_step" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#DCEAF6"><B>approval_step</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK version_id</FONT></TD></TR></TABLE>>];
+"transfer_confirmation" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#DCEAF6"><B>transfer_confirmation</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK version_id</FONT></TD></TR></TABLE>>];
+"transfer_txn" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#DCEAF6"><B>transfer_txn</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK/FK event_id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK request_id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK version_id</FONT></TD></TR></TABLE>>];
+"business_event" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#DCEAF6"><B>business_event</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR></TABLE>>];
+"account" -> "beneficiary" [arrowtail=odottee, arrowhead=odotcrow];
+"external_bank" -> "beneficiary" [arrowtail=odottee, arrowhead=odotcrow];
+"account" -> "transfer_request" [arrowtail=teetee, arrowhead=odotcrow];
+"transfer_request" -> "transfer_version" [arrowtail=teetee, arrowhead=odotcrow];
+"beneficiary" -> "transfer_version" [arrowtail=odottee, arrowhead=odotcrow];
+"account" -> "transfer_version" [arrowtail=odottee, arrowhead=odotcrow];
+"external_bank" -> "transfer_version" [arrowtail=odottee, arrowhead=odotcrow];
+"transfer_version" -> "approval_step" [arrowtail=teetee, arrowhead=odotcrow];
+"transfer_version" -> "transfer_confirmation" [arrowtail=teetee, arrowhead=odotcrow];
+"business_event" -> "transfer_txn" [arrowtail=teetee, arrowhead=odottee];
+"transfer_request" -> "transfer_txn" [arrowtail=teetee, arrowhead=odottee];
+"transfer_version" -> "transfer_txn" [arrowtail=teetee, arrowhead=odottee];
+}

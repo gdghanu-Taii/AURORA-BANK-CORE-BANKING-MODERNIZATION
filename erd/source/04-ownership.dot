@@ -1,0 +1,25 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad=0.16, nodesep=0.27, ranksep=0.50, splines=polyline, fontname="DejaVu Sans"];
+node [shape=plain, fontname="DejaVu Sans", fontsize=10];
+edge [color="#58738B", arrowsize=0.65, fontsize=8, fontname="DejaVu Sans", dir=both];
+"customer" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#E2EBF7"><B>customer</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR></TABLE>>];
+"individual" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#E2EBF7"><B>individual</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK/FK customer_id</FONT></TD></TR></TABLE>>];
+"account" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#D5E8F7"><B>account</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR></TABLE>>];
+"account_owner" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#D5E8F7"><B>account_owner</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK account_id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK customer_id</FONT></TD></TR></TABLE>>];
+"account_mandate" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#D5E8F7"><B>account_mandate</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK account_id</FONT></TD></TR></TABLE>>];
+"account_signatory" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#D5E8F7"><B>account_signatory</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK account_id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK person_id</FONT></TD></TR></TABLE>>];
+"transfer_confirmation" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#DCEAF6"><B>transfer_confirmation</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK version_id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK actor_customer_id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK owner_id ?</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK signatory_id ?</FONT></TD></TR></TABLE>>];
+"transfer_version" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7892AC"><TR><TD BGCOLOR="#DCEAF6"><B>transfer_version</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">PK id</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK destination_id ?</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">FK mandate_id ?</FONT></TD></TR></TABLE>>];
+"customer" -> "individual" [arrowtail=teetee, arrowhead=odottee];
+"account" -> "account_owner" [arrowtail=teetee, arrowhead=odotcrow];
+"customer" -> "account_owner" [arrowtail=teetee, arrowhead=odotcrow];
+"account" -> "account_mandate" [arrowtail=teetee, arrowhead=odotcrow];
+"account" -> "account_signatory" [arrowtail=teetee, arrowhead=odotcrow];
+"individual" -> "account_signatory" [arrowtail=teetee, arrowhead=odotcrow];
+"transfer_version" -> "transfer_confirmation" [arrowtail=teetee, arrowhead=odotcrow];
+"customer" -> "transfer_confirmation" [arrowtail=teetee, arrowhead=odotcrow];
+"account_owner" -> "transfer_confirmation" [arrowtail=odottee, arrowhead=odotcrow];
+"account_signatory" -> "transfer_confirmation" [arrowtail=odottee, arrowhead=odotcrow];
+"account" -> "transfer_version" [arrowtail=odottee, arrowhead=odotcrow];
+"account_mandate" -> "transfer_version" [arrowtail=odottee, arrowhead=odotcrow];
+}
